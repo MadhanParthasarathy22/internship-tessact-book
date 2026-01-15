@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+/* Flipbook specific styles */
+.demoPage {
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.page {
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.page-left {
+  /* Left page specific styles */
+}
+
+.page-right {
+  /* Right page specific styles */
+}
+
+.page-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.page-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Demo book container */
+.demo-book {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* React-pageflip wrapper elements - apply border-radius to match pages */
+/* Target wrappers containing left pages (using :has() selector) */
+.stf__parent:has(.page-left),
+.stf__item:has(.page-left),
+.stf__page:has(.page-left),
+[class*="stf"]:has(.page-left) {
+  border-top-left-radius: 24px !important;
+  border-bottom-left-radius: 24px !important;
+  overflow: hidden !important;
+}
+
+/* Target wrappers containing right pages (using :has() selector) */
+.stf__parent:has(.page-right),
+.stf__item:has(.page-right),
+.stf__page:has(.page-right),
+[class*="stf"]:has(.page-right) {
+  border-top-right-radius: 24px !important;
+  border-bottom-right-radius: 24px !important;
+  overflow: hidden !important;
+}
+
+/* Fallback: Ensure all stf wrapper elements have overflow hidden */
+/* This helps prevent white backgrounds from showing through */
+.demo-book [class*="stf"] {
+  overflow: hidden;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .page-content {
+    padding: 8px;
+  }
+}
